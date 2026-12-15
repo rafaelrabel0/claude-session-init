@@ -1,7 +1,7 @@
 {
   "name": "session-init",
   "description": "Protocolo permanente de sessão para Claude Code: consulta à base de conhecimento antes de diagnosticar, roteamento em pilha de skills, escolha de modelo, Diretrizes Karpathy, Processo Mestre e Registro de Conhecimento persistente.",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "author": {
     "name": "Rafael Rabelo",
     "url": "https://github.com/rafaelrabel0"
