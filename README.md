@@ -24,7 +24,7 @@ Ao ser invocada, imprime e ativa sete blocos:
 | **Pilha de skills + catálogo** | O agente monta 2 a 5 skills complementares por demanda (base → refino → verificação → registro) e consulta o catálogo do vault em vez de inferir skills de memória |
 | **Diretrizes Karpathy** | Pensar antes de codar, simplicidade primeiro, mudanças cirúrgicas, meta verificável |
 | **Registro de Conhecimento** | Todo problema com causa raiz identificada vira nota no Obsidian (Caso + Playbook) antes de encerrar |
-| **Processo Mestre** | Projeto com usuário externo, autenticação ou produção segue 9 fases com gate + 14 regras fixas de banco, aplicação e segurança |
+| **Processo Mestre** | Projeto com usuário externo, autenticação ou produção segue 12 fases com gate + 25 regras de ouro com número fixo (banco, aplicação, aplicativo, operação e IA) |
 
 ### O ciclo que fecha
 

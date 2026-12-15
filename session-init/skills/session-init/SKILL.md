@@ -2,7 +2,7 @@
 name: session-init
 description: Esta skill deve ser invocada explicitamente pelo usuário no início da sessão (ex. "/session-init", "ativar regras da sessão", "inicializar sessão", "carregar regras", "começar sessão"). Estabelece o protocolo permanente da sessão: ativa /skill-router e /smart-router como roteadores obrigatórios, obriga a Consulta à Base de Conhecimento antes de diagnosticar qualquer problema, obriga o roteamento em PILHA de skills (várias skills complementares por tema, não uma só), explica as regras universais do CLAUDE.md, ativa as Diretrizes Karpathy, instrui que o catálogo "Skills Disponiveis.md" seja sempre consultado, ativa o Processo Mestre de Desenvolvimento e estabelece o Registro de Conhecimento obrigatório (Caso + Playbook) para que o aprendizado persista entre sessões.
 metadata:
-  version: 2.0.0
+  version: 2.1.0
 ---
 
 # Session Init
@@ -141,11 +141,12 @@ Declarar ao usuário, com texto literal abaixo:
 ```
 Processo Mestre ativo (obrigatório):
 Todo projeto com usuário externo, autenticação ou publicação em produção segue
-as 9 fases com gate, de contrato assinado a monitoramento com alerta.
+as 12 fases com gate (FB, F0, F1, FM, F2 a F9), de briefing a evolução.
 
   03 Conhecimento/Processos/PROCESSO MESTRE - Desenvolvimento de Plataformas.md
 
-Nenhuma fase é opcional. Regras que valem em toda tarefa de código:
+Nenhuma fase é opcional. A lista abaixo é cópia da seção "Regras de ouro" do
+processo; o número de cada regra é fixo e vale em todas as notas.
 
   BANCO
   1. RLS em toda tabela; view nasce com security_invoker=on e sem GRANT p/ anon
@@ -164,15 +165,35 @@ Nenhuma fase é opcional. Regras que valem em toda tarefa de código:
   10. Regra validada nas duas pontas tem fonte unica (schema no servidor)
   11. Nunca descartar o erro do servidor — traduzir, nao substituir
   12. Testar com a conta de MENOR privilegio, nao com admin
-  13. Nada de codigo antes do contrato assinado
+  13. Nada de codigo antes do contrato assinado (ou investimento decidido)
   14. Segredo vazado se ROTACIONA; limpar o historico do git e so higiene
+
+  APLICATIVO
+  15. Telas obrigatorias desde o inicio, e a obrigatoria tem portao no SERVIDOR
+  16. Telas de sistema e 5 estados no desenho; 404 com status 404; WCAG 2.2 AA
+  17. Limite de plano e de uso conferido no SERVIDOR (entitlement)
+  18. Conta se exclui de dentro do app, anonimizando; iOS com conta: Apple
+
+  OPERACAO E IA
+  19. Texto do modelo e entrada NAO confiavel: ferramenta de lista fechada,
+      confirmacao no irreversivel, marcacao interna nunca chega ao cliente
+  20. Integracao prova que esta viva pelo EFEITO; ausencia do evento e alerta
+  21. Producao so por promocao explicita; push na main nao publica sozinho
+  22. Rotacao so termina com a chave antiga devolvendo 401 em producao
+  23. Depois de restore ou migracao grande, reauditar permissoes contra producao
+  24. Relatorio de auditoria tem dono e triagem em 2 dias uteis
+  25. Segredo e dado pessoal de paciente/cliente final nunca entram no vault
 ```
 
 Ao iniciar ou continuar projeto sujeito ao processo, identificar em qual fase ele está e retomar dali. Consultar `Aplicacao do Processo Mestre por projeto` para o status.
 
-Antes de publicar qualquer coisa, rodar a **varredura rápida de segurança** do fim do processo (6 comandos: `NEXT_PUBLIC`, `select('*')`, `update(body)`, `localStorage`, segredo no histórico, cabeçalhos em produção). Depois: nome, favicon e preview do link; em site público, robots, sitemap, JSON-LD e analytics.
+Antes de publicar qualquer coisa, rodar a **varredura rápida de segurança** do fim do processo (`NEXT_PUBLIC`, `select('*')`, `update(body)`, `localStorage`, segredo no histórico com `gitleaks`, cabeçalhos em produção, lockfile e `npm ci`, Actions fixadas por SHA, chave legada do Supabase). Depois: nome, favicon e preview do link; em site público, robots, sitemap, JSON-LD e analytics.
 
 Se uma fase foi pulada, apontar antes de avançar. Projeto auditado contra uma revisão anterior do processo **não está em dia** — reauditar contra a revisão vigente.
+
+Se o projeto tem um agente de IA que conversa com gente de fora ou age por ferramenta, ligar o módulo **Agente de IA** (seção 4.3 do processo).
+
+Esta lista é **cópia**. A fonte é a seção "Regras de ouro" do processo: quando ela mudar, atualizar aqui no mesmo dia, sem renumerar.
 
 ### 8. Confirmar prontidão
 
